@@ -1,1 +1,9 @@
+n = int(input("Введите количество строк: "))
+all_chars = [] # Сюда будем собирать все буквы
 
+for _ in range(n):
+    text = input()
+    for char in text: # Идем по каждому символу строки
+        all_chars.append(char) # Добавляем символ в общий список
+
+print(all_chars)
