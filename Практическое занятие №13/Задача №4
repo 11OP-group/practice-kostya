@@ -1,1 +1,25 @@
+ip_str = input("Введите IP-адрес: ")
 
+# Разбиваем строку по точкам
+parts = ip_str.split(".")
+
+# Проверяем, что частей ровно 4
+if len(parts) == 4:
+    is_valid = True
+    for part in parts:
+        # Проверяем, что часть состоит из цифр и лежит в диапазоне от 0 до 255
+        if part.isdigit(): #«is digit» — «является ли цифрой»
+            num = int(part)
+            if num < 0 or num > 255:
+                is_valid = False
+                break
+        else:
+            is_valid = False
+            break
+            
+    if is_valid:
+        print("ДА")
+    else:
+        print("НЕТ")
+else:
+    print("НЕТ")
